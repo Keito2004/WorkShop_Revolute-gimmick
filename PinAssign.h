@@ -3,10 +3,10 @@
 #include<Arduino.h>
 
 //Motor
-constexpr int PWMA = 13;
-constexpr int AIN2 = 12;
-constexpr int AIN1 = 11;
-constexpr int STBY = 10;
+constexpr int PWMA = 10;
+constexpr int AIN1 = 12;
+constexpr int AIN2 = 13;
+constexpr int STBY = 11;
 //Motor Encoder
 constexpr int Motor_A = 2;
 constexpr int Motor_B = 3;

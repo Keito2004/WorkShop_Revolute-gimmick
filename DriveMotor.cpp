@@ -8,7 +8,7 @@
 
 constexpr float TravelPerRev = 100.0f; // 出力軸1回転の降下量[mm]
 constexpr float DownSign = 1.0f;       // 降下時に角度が減るなら-1
-constexpr float Kp = 2.0f;             
+constexpr float Kp = 1000.0f;             
 constexpr float AngleTolerance = 2.0f;
 constexpr int MaxPWM = 150;
 
@@ -30,7 +30,22 @@ void UpdateMotor() {
     return;
   }
 
-  float error = targetAngle - GetMotorAngle();
+  float angle = GetMotorAngle();
+  float error = targetAngle - angle;
+
+  static unsigned long previousPrint = 0;
+  unsigned long now = millis();
+
+  if (now - previousPrint >= 100UL) {
+    previousPrint = now;
+
+    Serial.print("Target: ");
+    Serial.print(targetAngle);
+    Serial.print("  Angle: ");
+    Serial.print(angle);
+    Serial.print("  Error: ");
+    Serial.println(error);
+  }
 
   if (fabs(error) <= AngleTolerance) {
     SetMotorPWM(0);
@@ -58,13 +73,17 @@ void SetMotorPWM(int pwm) {
   analogWrite(PWMA, 0);
 
   if (pwm > 0) {
-    digitalWrite(AIN1, HIGH);
-    digitalWrite(AIN2, LOW);
-  } else {
     digitalWrite(AIN1, LOW);
     digitalWrite(AIN2, HIGH);
+  } else {
+    digitalWrite(AIN1, HIGH);
+    digitalWrite(AIN2, LOW);
   }
 
   digitalWrite(STBY, HIGH);
   analogWrite(PWMA, abs(pwm));
+}
+
+bool IsMotorMoving() {
+  return moving;
 }
