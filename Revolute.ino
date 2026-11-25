@@ -22,6 +22,7 @@ void loop() {
   UpdateMotor();
 
   float gimmickAngle = GetGimmickAngle();
+  Serial.println(gimmickAngle);
 
   // 一度超えた基準は、角度を戻しても記録を残す
   for (int i = 0; i < StepCount; i++) {
