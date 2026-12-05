@@ -1,9 +1,5 @@
 #include"PinAssign.h"
-
-void MotorEncCounter_A();
-void MotorEncCounter_B();
-void GimmickEncCounter_A();
-void GimmickEncCounter_B();
+#include"Encoder.h"
 
 void PinInitialize(){
     digitalWrite(STBY, LOW);
@@ -23,4 +19,10 @@ void PinInitialize(){
     
     attachInterrupt(digitalPinToInterrupt(Gimmick_A),GimmickEncCounter_A, CHANGE);
     attachInterrupt(digitalPinToInterrupt(Gimmick_B),GimmickEncCounter_B, CHANGE);
+
+    pinMode(Gimmick2_A, INPUT);
+    pinMode(Gimmick2_B, INPUT);
+    
+    attachInterrupt(digitalPinToInterrupt(Gimmick2_A),Gimmick2EncCounter_A, CHANGE);
+    attachInterrupt(digitalPinToInterrupt(Gimmick2_B),Gimmick2EncCounter_B, CHANGE);
 }

@@ -2,6 +2,7 @@
 
 volatile long MotorEncCount = 0;
 volatile long GimmickEncCount = 0;
+volatile long Gimmick2EncCount = 0;
 
 void MotorEncCounter_A(){
     if(digitalRead(Motor_A) == 1){
@@ -67,6 +68,38 @@ void GimmickEncCounter_B(){
     }
 }
 
+void Gimmick2EncCounter_A(){
+    if(digitalRead(Gimmick2_A) == 1){
+        if(digitalRead(Gimmick2_B) == 1){
+            Gimmick2EncCount++;
+        } else{
+            Gimmick2EncCount--;
+        }   
+    }else{
+        if(digitalRead(Gimmick_B) == 0){
+            Gimmick2EncCount++;
+        }else{
+            Gimmick2EncCount--;
+        }
+    }
+}
+
+void Gimmick2EncCounter_B(){
+    if(digitalRead(Gimmick2_B) == 1){
+        if(digitalRead(Gimmick2_A) == 0){
+            Gimmick2EncCount++;
+        } else{
+            Gimmick2EncCount--;
+        }   
+    }else{
+        if(digitalRead(Gimmick2_A) == 1){
+            Gimmick2EncCount++;
+        }else{
+            Gimmick2EncCount--;
+        }
+    }
+}
+
 float GetMotorAngle() {
   long count;
   noInterrupts();
@@ -76,12 +109,14 @@ float GetMotorAngle() {
   return count * 360.0f / 1496.0f;
 }
 
-float GetGimmickAngle() {
-  long count;
-  noInterrupts();
-  count = GimmickEncCount;
-  interrupts();
+void GetGimmickAngle(float angles[2]){
+    long count, count2;
+    noInterrupts();
+    count = GimmickEncCount;
+    count2 = Gimmick2EncCount;
+    interrupts();
 
-  constexpr float countsPerRev = 1496.0f;
-  return count * 360.0f / countsPerRev;
+    constexpr float countsPerRev = 2400.0f; //回転ギミックエンコーダのパルス数（4逓倍なので×4）
+    angles[0] = count * 360.0f / countsPerRev;
+    angles[1] = count2 * 360.0f / countsPerRev;
 }

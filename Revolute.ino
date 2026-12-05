@@ -1,3 +1,4 @@
+// 定電圧電源12V 2Aで動作
 #include<math.h>
 #include "PinAssign.h"
 #include "DriveMotor.h"
@@ -21,12 +22,22 @@ void setup(){
 void loop() {
   UpdateMotor();
 
-  float gimmickAngle = GetGimmickAngle();
-  Serial.println(gimmickAngle);
+  float gimmickAngles[2];
+
+  GetGimmickAngle(gimmickAngles);
+
+  float gimmickAngle1 = gimmickAngles[0];
+  float gimmickAngle2 = gimmickAngles[1];
+
+  Serial.print("Gimmick1:  ");
+  Serial.print(gimmickAngle1);
+  Serial.print(", ");
+  Serial.print("Gimmick2:  ");
+  Serial.println(gimmickAngle2);
 
   // 一度超えた基準は、角度を戻しても記録を残す
   for (int i = 0; i < StepCount; i++) {
-    if (gimmickAngle > thresholds[i]) {
+    if (gimmickAngle1 >= thresholds[i] || gimmickAngle2 >= thresholds[i]) {
       reached[i] = true;
     }
   }

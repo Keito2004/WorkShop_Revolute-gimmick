@@ -13,5 +13,7 @@ constexpr int Motor_B = 3;
 //Gimmick Encoder
 constexpr int Gimmick_A = 18;
 constexpr int Gimmick_B = 19;
+constexpr int Gimmick2_A = 20;
+constexpr int Gimmick2_B = 21;
 
 void PinInitialize();
