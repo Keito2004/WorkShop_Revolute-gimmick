@@ -73,11 +73,11 @@ void SetMotorPWM(int pwm) {
   analogWrite(PWMA, 0);
 
   if (pwm > 0) {
-    digitalWrite(AIN1, LOW);
-    digitalWrite(AIN2, HIGH);
-  } else {
     digitalWrite(AIN1, HIGH);
     digitalWrite(AIN2, LOW);
+  } else {
+    digitalWrite(AIN1, LOW);
+    digitalWrite(AIN2, HIGH);
   }
 
   digitalWrite(STBY, HIGH);
