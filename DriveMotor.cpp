@@ -5,10 +5,10 @@
 #include "Encoder.h"
 #include "PinAssign.h"
 
-
-constexpr float TravelPerRev = 100.0f; // 出力軸1回転の降下量[mm]
+constexpr float DrumDiameterMM = 16.0f; //巻き取りきの直径[mm]
+constexpr float TravelPerRev = PI * DrumDiameterMM; // 出力軸1回転の降下量[mm]
 constexpr float DownSign = 1.0f;       // 降下時に角度が減るなら-1
-constexpr float Kp = 1000.0f;             
+constexpr float Kp = 4.0f;             
 constexpr float AngleTolerance = 2.0f;
 constexpr int MaxPWM = 150;
 

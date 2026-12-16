@@ -76,7 +76,7 @@ void Gimmick2EncCounter_A(){
             Gimmick2EncCount--;
         }   
     }else{
-        if(digitalRead(Gimmick_B) == 0){
+        if(digitalRead(Gimmick2_B) == 0){
             Gimmick2EncCount++;
         }else{
             Gimmick2EncCount--;
@@ -116,7 +116,8 @@ void GetGimmickAngle(float angles[2]){
     count2 = Gimmick2EncCount;
     interrupts();
 
-    constexpr float countsPerRev = 2400.0f; //回転ギミックエンコーダのパルス数（4逓倍なので×4）
-    angles[0] = count * 360.0f / countsPerRev;
-    angles[1] = count2 * 360.0f / countsPerRev;
+    constexpr float countsPerRev1 = 1306.0f; //回転ギミックエンコーダのパルス数（4逓倍なので×4）
+    constexpr float countsPerRev2 = 2388.0f;
+    angles[0] = count * 360.0f / countsPerRev1;
+    angles[1] = count2 * 360.0f / countsPerRev2;
 }
